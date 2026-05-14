@@ -1,88 +1,272 @@
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  background-color: #f4f4f9;
+  background-color: #1a1a1d; 
+  color: #eeeeee;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  display: block;
   min-height: 100vh;
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1300px;
   margin: 0 auto;
-  padding: 40px 20px;
-  text-align: center;
+  padding: 20px;
 }
 
 h1 {
-  color: #333;
-  margin-bottom: 30px;
-  font-size: 2.5rem;
+  text-align: center;
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
+/* --- ESTILOS DE LA LISTA (POKEMON-GRID) --- */
+
 .pokemon-grid {
-  display: grid;
-  /* Esto crea la cuadrícula responsiva */
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 25px;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.pokemon-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
 }
 
 .pokemon-card {
-  background: white;
-  border-radius: 15px;
-  padding: 20px;
-  width: 100%;
-  box-sizing: border-box;
-  border: 1px solid #eee;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s, box-shadow 0.2s;
-  display: flex;
-  flex-direction: column;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 8px 15px; 
+  display: grid;
+  grid-template-columns: 90px 50px 180px 140px 220px repeat(6, 45px) 60px;
   align-items: center;
-}
-
-.pokemon-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transition: background 0.2s;
+  border-bottom: 1px solid #333;
 }
 
 .pokemon-card img {
-  /* Tamaño fijo para que no se deforme según el texto */
-  width: 140px;
-  height: 140px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
-  margin-bottom: 15px;
+  margin: -5px 0; 
 }
 
-.pokemon-card span {
-  color: #888;
-  font-weight: bold;
-  font-size: 0.9rem;
+.pokemon-card:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
-.pokemon-card h3 {
-  margin: 10px 10px;
-  color: #2c3e50;
-  font-size: 1.2rem;
-  letter-spacing: 1px;
+.id-text {
+  color: #666;
+  font-family: monospace;
+  font-size: 0.8rem;
 }
 
-.types {
+.pokemon-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  color: #fff;
+}
+
+.types-col, .abilities-col {
   display: flex;
-  gap: 8px;
-  margin-top: 5px;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .type-badge {
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  text-align: center;
+  width: fit-content;
   color: white;
-  text-transform: capitalize;
-  font-weight: 600;
+  font-weight: bold;
 }
+
+.ability-name {
+  color: #aaa;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.stat-item {
+  text-align: center;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+.total-stat {
+  text-align: center;
+  font-weight: bold;
+  color: #ffcb05;
+  font-size: 0.9rem;
+}
+
+/* --- ESTILOS DE LA VISTA DE DETALLE --- */
+
+.back-button {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #444;
+}
+
+.detail-view {
+  background: #252525;
+  padding: 40px;
+  border-radius: 12px;
+  max-width: 800px;
+  margin: 20px auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: 1px solid #333;
+  text-align: center;
+}
+
+.detail-header {
+  margin-bottom: 30px;
+}
+
+.detail-view img {
+  width: 280px;
+  height: 280px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));
+}
+
+.detail-view h1 {
+  font-size: 2.5rem;
+  margin: 10px 0;
+  color: #ffcb05;
+}
+
+.info-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  background: rgba(0,0,0,0.2);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-label {
+  display: block;
+  color: #888;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.info-value {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.detail-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  text-align: left;
+}
+
+.detail-section h3 {
+  border-bottom: 2px solid #444;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: #aaa;
+}
+
+.ability-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ability-tag {
+  background: #333;
+  padding: 8px;
+  border-radius: 4px;
+  text-transform: capitalize;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.stat-name {
+  width: 100px;
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.stat-bar-container {
+  flex-grow: 1;
+  background: #111;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  background: #ffcb05;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.stat-num {
+  width: 30px;
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* --- COLORES DE TIPOS --- */
+.type-grass { background-color: #78C850; }
+.type-poison { background-color: #A040A0; }
+.type-fire { background-color: #F08030; }
+.type-water { background-color: #6890F0; }
+.type-bug { background-color: #A8B820; }
+.type-normal { background-color: #A8A878; }
+.type-electric { background-color: #F8D030; }
+.type-ground { background-color: #E0C068; }
+.type-fairy { background-color: #EE99AC; }
+.type-fighting { background-color: #C03028; }
+.type-psychic { background-color: #F85888; }
+.type-rock { background-color: #B8A038; }
+.type-ghost { background-color: #705898; }
+.type-ice { background-color: #98D8D8; }
+.type-dragon { background-color: #7038F8; }
+.type-steel { background-color: #B8B8D0; }
+.type-dark { background-color: #705848; }
+.type-flying { background-color: #A890F0; }
+.type-stellar { background-color: #40B5A5; } 

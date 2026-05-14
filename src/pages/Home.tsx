@@ -9,7 +9,7 @@ export const Home = () => {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    getPokemonList(20)
+    getPokemonList(151)
       .then(data => {
         setPokemons(data);
         setLoading(false);
