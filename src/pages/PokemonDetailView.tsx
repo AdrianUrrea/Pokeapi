@@ -15,11 +15,11 @@ export const PokemonDetailView = () => {
     }
   }, [name]);
 
-  if (!pokemon) return <p>Cargando detalles...</p>;
+  if (!pokemon) return <p>Cargando datos</p>;
 
   return (
     <div className="container">
-      <button className="back-button" onClick={() => navigate(-1)}>← VOLVER</button>
+      <button className="back-button" onClick={() => navigate(-1)}> VOLVER</button>
 
       <div className="detail-view">
         <div className="detail-header">

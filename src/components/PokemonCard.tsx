@@ -16,7 +16,7 @@ export const PokemonCard = ({ url }: Props) => {
       .catch(err => console.error("Error", err));
   }, [url]);
 
-  if (!pokemon) return <div className="pokemon-row-loading">Cargando...</div>;
+  if (!pokemon) return <div className="pokemon-row-loading">Cargando Pokémon</div>;
 
   const totalStats = pokemon.stats.reduce((acc, s) => acc + s.base_stat, 0);
 
